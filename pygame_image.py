@@ -26,13 +26,15 @@ def main():
 
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_UP]:
-            kk_y += 1
-        if key_lst[pg.K_DOWN]:
             kk_y -= 1
+        if key_lst[pg.K_DOWN]:
+            kk_y += 1
         if key_lst[pg.K_LEFT]:
             kk_x -= 1
         if key_lst[pg.K_RIGHT]:
-            kk_rct.move_ip((+1, 0))
+            kk_x += 2
+        
+        kk_rct.move_ip(kk_x, kk_y)
 
         x = tmr % 3200
         screen.blit(bg_img, [-x, 0])
